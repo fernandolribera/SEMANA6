@@ -26,11 +26,11 @@ namespace AngularApp.Server.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<UsuariosModel>>> GetUsuariosModel()
         {
-            //var sessionToken = Request.Cookies["session_token"];
-            //if (string.IsNullOrEmpty(sessionToken))
-            //{
-            //    return Unauthorized(new { mensaje = "No autorizado" });
-            //}
+            var sessionToken = Request.Cookies["session_token"];
+            if (string.IsNullOrEmpty(sessionToken))
+            {
+                return Unauthorized(new { mensaje = "No autorizado" });
+            }
             var usuarios = await _context.Usuarios.ToListAsync();
 
             return usuarios;
@@ -40,11 +40,11 @@ namespace AngularApp.Server.Controllers
         [HttpGet("{id}")]
         public async Task<ActionResult<UsuariosModel>> GetUsuariosModel(int id)
         {
-            //var sessionToken = Request.Cookies["session_token"];
-            //if (string.IsNullOrEmpty(sessionToken))
-            //{
-            //    return Unauthorized(new { mensaje = "No autorizado" });
-            //}
+            var sessionToken = Request.Cookies["session_token"];
+            if (string.IsNullOrEmpty(sessionToken))
+            {
+                return Unauthorized(new { mensaje = "No autorizado" });
+            }
             var usuariosModel = await _context.Usuarios.FindAsync(id);
 
             if (usuariosModel == null)
@@ -60,11 +60,11 @@ namespace AngularApp.Server.Controllers
         [HttpPut("{id}")]
         public async Task<IActionResult> PutUsuariosModel(int id, UsuariosModel usuariosModel)
         {
-            //var sessionToken = Request.Cookies["session_token"];
-            //if (string.IsNullOrEmpty(sessionToken))
-            //{
-            //    return Unauthorized(new { mensaje = "No autorizado" });
-            //}
+            var sessionToken = Request.Cookies["session_token"];
+            if (string.IsNullOrEmpty(sessionToken))
+            {
+                return Unauthorized(new { mensaje = "No autorizado" });
+            }
             if (id != usuariosModel.Id)
             {
                 return BadRequest();
@@ -98,11 +98,11 @@ namespace AngularApp.Server.Controllers
         [HttpPost]
         public async Task<ActionResult<UsuariosModel>> PostUsuariosModel(UsuariosModel usuariosModel)
         {
-            //var sessionToken = Request.Cookies["session_token"];
-            //if (string.IsNullOrEmpty(sessionToken))
-            //{
-            //    return Unauthorized(new { mensaje = "No autorizado" });
-            //}
+            var sessionToken = Request.Cookies["session_token"];
+            if (string.IsNullOrEmpty(sessionToken))
+            {
+                return Unauthorized(new { mensaje = "No autorizado" });
+            }
             // Hashear contraseña
             usuariosModel.pwd = BCrypt.Net.BCrypt.HashPassword(usuariosModel.pwd);
             _context.Usuarios.Add(usuariosModel);
@@ -116,11 +116,11 @@ namespace AngularApp.Server.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteUsuariosModel(int id)
         {
-            //var sessionToken = Request.Cookies["session_token"];
-            //if (string.IsNullOrEmpty(sessionToken))
-            //{
-            //    return Unauthorized(new { mensaje = "No autorizado" });
-            //}
+            var sessionToken = Request.Cookies["session_token"];
+            if (string.IsNullOrEmpty(sessionToken))
+            {
+                return Unauthorized(new { mensaje = "No autorizado" });
+            }
             var usuariosModel = await _context.Usuarios.FindAsync(id);
             if (usuariosModel == null)
             {

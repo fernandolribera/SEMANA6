@@ -12,7 +12,7 @@ export class UsuariosService {
 
   todos(): Observable<IUsuario[]> {
     var usuarios = this.http
-      .get<IUsuario[]>(this.rutaAPI, )
+      .get<IUsuario[]>(this.rutaAPI, { withCredentials: true })
       .pipe(catchError(this.manejoErrores));
     return usuarios;
   }
@@ -25,22 +25,22 @@ export class UsuariosService {
 
   guardarUsuario(usuario: IUsuario): Observable<IUsuario> {
     return this.http
-      .post<IUsuario>(this.rutaAPI, usuario, )
+      .post<IUsuario>(this.rutaAPI, usuario, { withCredentials: true })
       .pipe(catchError(this.manejoErrores));
   }
   actualizarUsuario(usuario: IUsuario): Observable<IUsuario> {
     return this.http
-      .put<IUsuario>(`${this.rutaAPI}/${usuario.id}`, usuario, )
+      .put<IUsuario>(`${this.rutaAPI}/${usuario.id}`, usuario, { withCredentials: true })
       .pipe(catchError(this.manejoErrores));
   }
   unusUario(id: number): Observable<IUsuario> {
     return this.http
-      .get<IUsuario>(`${this.rutaAPI}/${id}` , )
+      .get<IUsuario>(`${this.rutaAPI}/${id}` , { withCredentials: true })
       .pipe(catchError(this.manejoErrores));
   }
   eliminarUsuario(id: number): Observable<number> {
     return this.http
-      .delete<number>(`${this.rutaAPI}/${id}` , )
+      .delete<number>(`${this.rutaAPI}/${id}` , { withCredentials: true })
       .pipe(catchError(this.manejoErrores));
   }
 }

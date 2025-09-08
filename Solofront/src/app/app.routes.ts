@@ -9,17 +9,28 @@ import { AuthGuard } from './Services/auth.guard';
 import { NuevoUsuarioComponent } from './Administracion/usuarios/nuevo-usuario/nuevo-usuario.component';
 
 export const routes: Routes = [
-  // { path: 'login', component: LoginComponent },
+  { path: 'login', component: LoginComponent },
   {
     path: '',
     component: ClienteComponent,
     pathMatch: 'full',
-    // canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
   },
-
+  {
+    path: 'nuevo-cliente',
+    component: NuevoClienteComponent,
+    pathMatch: 'full',
+    canActivate: [AuthGuard],
+  },
+  {
+    path: 'editar-cliente/:parametro',
+    component: NuevoClienteComponent,
+    pathMatch: 'full',
+    canActivate: [AuthGuard],
+  },
   {
     path: 'admin',
-    // canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
     children: [
       {
         path: 'usuario',
